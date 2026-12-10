@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Commerce MCQ Quiz · MIS Lecture 6</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+    body {
+      background: #f4f7fc;
+      margin: 0;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      max-width: 900px;
+      width: 100%;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 12px 30px rgba(0, 20, 50, 0.1);
+      padding: 32px 28px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #0a2540;
+      margin-top: 0;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+      border-left: 8px solid #1e6f9f;
+      padding-left: 20px;
+    }
+    .subhead {
+      color: #4a5c6b;
+      margin-top: 0;
+      margin-bottom: 36px;
+      font-size: 1.1rem;
+      padding-left: 28px;
+      border-left: 2px solid #cbd5e1;
+    }
+    .mcq-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      transition: all 0.1s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+    .mcq-card:hover {
+      border-color: #b9d2e7;
+      box-shadow: 0 6px 14px rgba(0, 80, 130, 0.06);
+    }
+    .question-text {
+      font-size: 1.16rem;
+      font-weight: 600;
+      color: #0b2b3f;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .question-number {
+      display: inline-block;
+      background: #1e6f9f;
+      color: white;
+      border-radius: 30px;
+      padding: 2px 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-right: 12px;
+      letter-spacing: 0.3px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .option {
+      display: flex;
+      align-items: center;
+      background: #f9fcff;
+      padding: 10px 16px;
+      border-radius: 40px;
+      border: 1px solid #dbe7f1;
+      transition: background 0.1s;
+      cursor: pointer;
+    }
+    .option:hover {
+      background: #e6f0f9;
+    }
+    .option input[type="radio"] {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid #95aec7;
+      border-radius: 50%;
+      margin-right: 14px;
+      position: relative;
+      flex-shrink: 0;
+      transition: 0.1s;
+      cursor: pointer;
+    }
+    .option input[type="radio"]:checked {
+      border-color: #1e6f9f;
+      background: #1e6f9f;
+      box-shadow: inset 0 0 0 3px white;
+    }
+    .option label {
+      font-size: 1.02rem;
+      color: #1e2f3f;
+      width: 100%;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .feedback {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      min-height: 34px;
+      padding-top: 6px;
+      font-size: 1rem;
+    }
+    .feedback.correct {
+      color: #0d7a4b;
+    }
+    .feedback.incorrect {
+      color: #c5353c;
+    }
+    .feedback .icon {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+    .reset-btn {
+      background: #ffffff;
+      border: 2px solid #1e6f9f;
+      color: #1e6f9f;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 12px 28px;
+      border-radius: 40px;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .reset-btn:hover {
+      background: #1e6f9f;
+      color: white;
+      border-color: #1e6f9f;
+    }
+    hr {
+      border: none;
+      border-top: 2px dashed #cfdfeb;
+      margin: 28px 0 12px;
+    }
+    .score-area {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .badge {
+      background: #e6f0f9;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 500;
+      color: #0a2540;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>📘 E-Commerce: Digital Markets</h1>
+  <div class="subhead">MIS Lecture 6 · 50 MCQs with instant feedback</div>
+    <a href="index.html"><button style="background-color: #042bef; color: white;border-radius: 10px; border: #042bef; padding: 8px; margin-bottom: 10px;">Back to Previous Page</button></a>
+
+  <div id="quiz-container"></div>
+
+  <hr />
+  <div class="score-area">
+    <button class="reset-btn" id="resetBtn">↻ Reset all answers</button>
+    <div class="badge" id="scoreDisplay">0 / 50 answered</div>
+  </div>
+</div>
+
+<script>
+  // ------------------------------------------------------------
+  // 50 MCQs extracted from the MIS Lecture 6 slides
+  // ------------------------------------------------------------
+  const questions = [
+    { q: "E-commerce fundamentally relies on which technology to exchange value and conduct commercial transactions?", 
+      options: ["Television and radio waves", "The Internet and Web", "Only mobile SMS", "Physical mail systems"], 
+      correct: 1 },
+    { q: "Which example best describes a 'Digitally Enabled Transaction' in e-commerce?", 
+      options: ["A farmer selling vegetables at a local market", "Business-to-business or business-to-consumer activities that bypass localized physical workflows", "A bank teller manually processing a cheque", "A door-to-door salesperson selling encyclopedias"], 
+      correct: 1 },
+    { q: "According to the slides, when did e-commerce begin its commercial journey?", 
+      options: ["1985", "1990", "1995", "2000"], 
+      correct: 2 },
+    { q: "What was the approximate annual growth rate of e-commerce before the COVID-19 pandemic?", 
+      options: ["5%", "16%", "35%", "50%"], 
+      correct: 1 },
+    { q: "Which statement about post-COVID e-commerce adoption is correct?", 
+      options: ["Adoption rates declined sharply", "Global adoption rates went up exponentially, altering consumer behavior", "Growth returned to exactly the pre-COVID 16% rate", "E-commerce was completely banned in many countries"], 
+      correct: 1 },
+    { q: "What does the term 'Marketspace' refer to in e-commerce?", 
+      options: ["A physical shopping mall", "A global marketplace removed from fixed temporal and geographic constraints", "A government regulatory zone", "A type of blockchain"], 
+      correct: 1 },
+    { q: "Which of the following is NOT one of the unique features of e-commerce listed in the slides?", 
+      options: ["Ubiquity", "Global Reach", "Universal Standards", "Physical Storefront Requirement"], 
+      correct: 3 },
+    { q: "The feature 'Ubiquity' in e-commerce primarily means:", 
+      options: ["Internet/Web technologies are available everywhere at any time", "Products are only available in urban areas", "Prices are the same everywhere", "Only desktop computers can access the store"], 
+      correct: 0 },
+    { q: "What is a 'Primary Marketplace Effect' of Global Reach?", 
+      options: ["The marketspace expands to include billions of consumers and millions of businesses", "Only local customers can buy", "Shipping costs are always zero", "All products become digital goods"], 
+      correct: 0 },
+    { q: "Universal Standards in e-commerce lead to:", 
+      options: ["Higher market entry costs for merchants", "Lower product search costs for consumers and lower entry costs for merchants", "Incompatibility between computer systems", "Increased manual paperwork"], 
+      correct: 1 },
+    { q: "Which feature enables delivery of rich messages (video, audio, text) simultaneously to massive audiences?", 
+      options: ["Interactivity", "Information Density", "Richness", "Personalization"], 
+      correct: 2 },
+    { q: "Interactivity in e-commerce transforms the consumer into:", 
+      options: ["A passive observer", "A co-participant in the market delivery process", "A government regulator", "A physical store owner"], 
+      correct: 1 },
+    { q: "Information Density in digital markets drastically increases:", 
+      options: ["Only price transparency", "Only cost transparency", "Both price transparency and cost transparency", "Neither price nor cost transparency"], 
+      correct: 2 },
+    { q: "The 'Personalization / Customization' feature allows merchants to:", 
+      options: ["Send identical mass emails to everyone", "Dynamically modify marketing messages, interfaces, and products for individuals or groups", "Only customize physical store layouts", "Ignore customer preferences"], 
+      correct: 1 },
+    { q: "Social Technology in e-commerce primarily promotes:", 
+      options: ["Decentralized, user-generated content creation and massive social networking", "Only corporate press releases", "Traditional print advertising", "Isolated offline shopping"], 
+      correct: 0 },
+    { q: "E-commerce personalization is best described as:", 
+      options: ["Showing the same static page to all users", "Developing unique, custom digital interactions and tailored interface experiences for online users", "Randomly displaying products", "Only using demographic data without behavior"], 
+      correct: 1 },
+    { q: "Which of the following is a 'Core Personalization Driver' mentioned in the slides?", 
+      options: ["Customer purchase histories", "Weather forecasts", "Political affiliation", "TV show ratings"], 
+      correct: 0 },
+    { q: "The 'Value Loop' of personalization leads to:", 
+      options: ["Shorter engagement times and lower conversions", "Highly engaging sessions, increased feelings of recognition, and higher conversions", "Less relevant user sessions", "No change in customer behavior"], 
+      correct: 1 },
+    { q: "Amazon is used as a case study for which type of personalization?", 
+      options: ["Behavioral Product Recommendations", "Purchase History Personalization", "Real-Time Weather Adaptation", "Static Category Browsing"], 
+      correct: 0 },
+    { q: "Sephora is highlighted for which personalization approach?", 
+      options: ["Behavioral Product Recommendations", "Purchase History Personalization (e.g., 'Chosen For You')", "Social Media Influencer Marketing", "Real-Time Bidding"], 
+      correct: 1 },
+    { q: "Etsy's 'Recent Activity Section' and 'Because You Viewed' framework are examples of:", 
+      options: ["Static personalization", "Real-time dynamic adaptation based on session activity", "Offline personalization", "Mass marketing"], 
+      correct: 1 },
+    { q: "Digital markets REDUCE which of the following?", 
+      options: ["Information asymmetry", "Dynamic pricing", "Disintermediation", "Price discrimination"], 
+      correct: 0 },
+    { q: "Digital markets ENABLE which of the following?", 
+      options: ["Higher menu costs", "Dynamic pricing, price discrimination, and disintermediation", "Only fixed pricing", "Increased search costs"], 
+      correct: 1 },
+    { q: "What is 'Menu Costs' in the context of digital markets?", 
+      options: ["The cost of printing restaurant menus", "The cost merchants incur to change listed prices (practically zero online)", "The cost of website design", "The cost of packaging"], 
+      correct: 1 },
+    { q: "Disintermediation refers to:", 
+      options: ["Adding more distributor channels", "Bypassing distributor channels to sell products directly to final end-users", "Increasing the number of intermediaries", "Slowing down supply chains"], 
+      correct: 1 },
+    { q: "Digital goods are defined as products that:", 
+      options: ["Can be sold, distributed, and consumed entirely over a digital network without physical delivery", "Require physical shipping", "Are only sold in physical stores", "Have high marginal delivery costs"], 
+      correct: 0 },
+    { q: "What is a key economic characteristic of digital goods?", 
+      options: ["High marginal cost per unit", "Zero marginal cost (delivery over internet is nearly free)", "Marginal cost increases with each unit", "Marginal cost is equal to production cost"], 
+      correct: 1 },
+    { q: "Which of the following is an example of a digital good?", 
+      options: ["A physical paperback book", "A music track or software suite", "A pair of shoes", "A furniture set"], 
+      correct: 1 },
+    { q: "In B2B commerce, the transaction parties are:", 
+      options: ["Individual consumers and businesses", "Both corporate entities or business firms", "Only government agencies", "Only non-profit organizations"], 
+      correct: 1 },
+    { q: "Alibaba is mentioned as an example of which e-commerce category?", 
+      options: ["B2C", "C2C", "B2B", "G2C"], 
+      correct: 2 },
+    { q: "Netflix (subscription streaming) is an example of which category?", 
+      options: ["B2B", "B2C", "C2C", "B2G"], 
+      correct: 1 },
+    { q: "eBay and Facebook Marketplace are classic examples of:", 
+      options: ["B2B", "B2C", "C2C", "B2G"], 
+      correct: 2 },
+    { q: "In C2C commerce, what technology helps mitigate anonymity and build trust?", 
+      options: ["Peer-to-peer rating systems", "Government ID verification", "Physical notarization", "Blockchain only"], 
+      correct: 0 },
+    { q: "PayPal's escrow flow example in C2C transactions means:", 
+      options: ["PayPal keeps the money forever", "Funds are held securely and only released to the seller once the buyer accepts delivery", "Buyer pays cash only", "Seller receives money before shipping"], 
+      correct: 1 },
+    { q: "The 'Portal Model' in e-commerce business models is described as:", 
+      options: ["Digital 'Supersites' providing unified entry points for resources, searches, and services", "Selling physical goods only", "A type of C2C platform", "A software-as-a-service provider"], 
+      correct: 0 },
+    { q: "Which of the following is an example of a Portal?", 
+      options: ["Yahoo, MSN, AOL", "Amazon, eBay", "Spotify, Netflix", "Google Drive, Dropbox"], 
+      correct: 0 },
+    { q: "The 'Content Provider' model provides:", 
+      options: ["Physical storage", "High-value digital content (news, music, photos, video) over web infrastructure", "Only search engine services", "Only social networking"], 
+      correct: 1 },
+    { q: "Which of the following is a Content Provider example from the slides?", 
+      options: ["WSJ (Wall Street Journal)", "Google Drive", "Yahoo", "Alibaba"], 
+      correct: 0 },
+    { q: "The 'Service Provider' model in e-commerce includes:", 
+      options: ["Interactive applications, automated SaaS, online photo-sharing, storage, or map systems", "Only selling physical goods", "Only auction platforms", "Only content distribution"], 
+      correct: 0 },
+    { q: "Google Drive and Dropbox are examples of:", 
+      options: ["Portal", "Content Provider", "Service Provider", "C2C Marketplace"], 
+      correct: 2 },
+    { q: "Which of the following best describes 'dynamic execution' in e-commerce?", 
+      options: ["Manual order processing", "Real-time product inventory tracking, swift checkout, and integrated secure payment networks", "Slow and paper-based transactions", "Only cash-on-delivery"], 
+      correct: 1 },
+    { q: "A hybrid fulfillment example from the slides involves:", 
+      options: ["Ordering a physical book online and paying either immediately or upon delivery", "Buying only digital goods", "Only in-store pickup", "Using a fax machine to order"], 
+      correct: 0 },
+    { q: "Which statement about dot-com era companies is true according to the slides?", 
+      options: ["All dot-com companies succeeded immediately", "Many experimental dot-com companies failed, but surviving and new firms thrived with soaring revenues", "No dot-com companies failed", "E-commerce was unaffected by dot-com failures"], 
+      correct: 1 },
+    { q: "Today, e-commerce represents the fastest-growing form of retail trade in:", 
+      options: ["Only the U.S.", "Only Europe", "The U.S., Europe, and Asia", "Only developing countries"], 
+      correct: 2 },
+    { q: "What does 'information asymmetry' reduction mean in digital markets?", 
+      options: ["Buyers and sellers have closer to equal product knowledge", "Sellers know everything and buyers know nothing", "Buyers know more than sellers", "Information is completely removed"], 
+      correct: 0 },
+    { q: "Search and transaction costs in digital markets are:", 
+      options: ["Higher than traditional markets", "Reduced (time, effort, and money required to source products and execute sales)", "Unchanged", "Always zero"], 
+      correct: 1 },
+    { q: "Price discrimination in digital markets refers to:", 
+      options: ["Selling the same goods to different target markets at varying price points", "Charging everyone exactly the same price", "Refusing to sell to certain groups", "Only offering discounts to seniors"], 
+      correct: 0 },
+    { q: "Which feature allows merchants to change prices in response to real-time supply, demand, and inventory?", 
+      options: ["Static pricing", "Dynamic pricing", "Fixed pricing", "Menu pricing"], 
+      correct: 1 },
+    { q: "What is a 'Digital Supersite' in the context of e-commerce business models?", 
+      options: ["A large physical warehouse", "A portal providing unified entry points for massive arrays of resources and services", "A B2B marketplace", "A type of digital good"], 
+      correct: 1 },
+    { q: "Which of the following correctly pairs an e-commerce unique feature with its marketplace effect?", 
+      options: ["Ubiquity → restricts shopping to local hours", "Global Reach → links diverse populations across borders", "Universal Standards → increases market entry costs", "Richness → reduces message complexity"], 
+      correct: 1 }
+  ];
+
+  // -----------------------------------------------------------------
+  // Render quiz
+  // -----------------------------------------------------------------
+  const container = document.getElementById('quiz-container');
+  const scoreDisplay = document.getElementById('scoreDisplay');
+  let answeredCount = 0;
+  const totalQuestions = questions.length;
+
+  function updateScoreDisplay() {
+    scoreDisplay.textContent = `${answeredCount} / ${totalQuestions} answered`;
+  }
+
+  // Build all questions
+  questions.forEach((q, index) => {
+    const card = document.createElement('div');
+    card.className = 'mcq-card';
+    card.dataset.index = index;
+
+    // Question text
+    const questionDiv = document.createElement('div');
+    questionDiv.className = 'question-text';
+    questionDiv.innerHTML = `<span class="question-number">Q${index + 1}</span> ${q.q}`;
+    card.appendChild(questionDiv);
+
+    // Options container
+    const optionsDiv = document.createElement('div');
+    optionsDiv.className = 'options';
+
+    // Create radio options
+    q.options.forEach((opt, optIndex) => {
+      const optionLabel = document.createElement('div');
+      optionLabel.className = 'option';
+
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = `question-${index}`;
+      radio.value = optIndex;
+      radio.id = `q${index}_opt${optIndex}`;
+
+      const label = document.createElement('label');
+      label.htmlFor = `q${index}_opt${optIndex}`;
+      label.textContent = opt;
+
+      optionLabel.appendChild(radio);
+      optionLabel.appendChild(label);
+      optionsDiv.appendChild(optionLabel);
+    });
+
+    card.appendChild(optionsDiv);
+
+    // Feedback area
+    const feedbackDiv = document.createElement('div');
+    feedbackDiv.className = 'feedback';
+    feedbackDiv.id = `feedback-${index}`;
+    card.appendChild(feedbackDiv);
+
+    container.appendChild(card);
+  });
+
+  // Attach change listeners
+  container.addEventListener('change', (e) => {
+    if (e.target.type !== 'radio') return;
+
+    const radio = e.target;
+    const questionIndex = parseInt(radio.name.split('-')[1], 10);
+    const selectedValue = parseInt(radio.value, 10);
+    const correctIndex = questions[questionIndex].correct;
+
+    const feedbackDiv = document.getElementById(`feedback-${questionIndex}`);
+    const card = radio.closest('.mcq-card');
+    const allRadios = card.querySelectorAll('input[type="radio"]');
+
+    // Remove previous disabled state (allow re-selection to update? Actually we want one answer per question, but re-answering can show new feedback)
+    // We'll allow re-selection (radio already restricts one per group)
+    // Update feedback
+    if (selectedValue === correctIndex) {
+      feedbackDiv.innerHTML = '<span class="icon">✅</span> Correct!';
+      feedbackDiv.className = 'feedback correct';
+    } else {
+      feedbackDiv.innerHTML = `<span class="icon">❌</span> Incorrect. The correct answer is: ${questions[questionIndex].options[correctIndex]}`;
+      feedbackDiv.className = 'feedback incorrect';
+    }
+
+    // Update answered count: count how many questions have at least one checked radio
+    const allCards = document.querySelectorAll('.mcq-card');
+    let checkedCount = 0;
+    allCards.forEach(c => {
+      if (c.querySelector('input[type="radio"]:checked')) checkedCount++;
+    });
+    answeredCount = checkedCount;
+    updateScoreDisplay();
+  });
+
+  // Reset button
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    // Uncheck all radios
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    // Clear all feedback
+    document.querySelectorAll('.feedback').forEach(f => {
+      f.innerHTML = '';
+      f.className = 'feedback';
+    });
+    answeredCount = 0;
+    updateScoreDisplay();
+  });
+
+  // Initial score
+  updateScoreDisplay();
+</script>
+</body>
+</html>

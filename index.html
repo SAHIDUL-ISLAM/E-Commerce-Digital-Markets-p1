@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIS Lecture 6 - E-Commerce MCQ Quiz (50 Questions)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 0 20px;
+            background-color: #f9f9f9;
+            color: #222;
+        }
+        header {
+            background: #1a2a4a;
+            color: #fff;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        header h1 {
+            margin: 0 0 8px 0;
+            font-size: 22px;
+        }
+        header p {
+            margin: 0;
+            font-size: 14px;
+            color: #ddd;
+        }
+        .score-bar {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            border: 1px solid #ccc;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+        .question-card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+        }
+        .question-title {
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        .option-label {
+            display: block;
+            padding: 8px 12px;
+            margin: 6px 0;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .option-label:hover {
+            background-color: #f1f5f9;
+        }
+        .option-label input {
+            margin-right: 10px;
+        }
+        .correct-opt {
+            background-color: #d4edda !important;
+            border-color: #28a745 !important;
+            color: #155724;
+            font-weight: bold;
+        }
+        .wrong-opt {
+            background-color: #f8d7da !important;
+            border-color: #dc3545 !important;
+            color: #721c24;
+        }
+        .feedback {
+            margin-top: 10px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            display: none;
+        }
+        .feedback.show {
+            display: block;
+        }
+        .feedback.correct {
+            background: #e8f5e9;
+            color: #1b5e20;
+            border-left: 4px solid #2e7d32;
+        }
+        .feedback.wrong {
+            background: #ffebee;
+            color: #b71c1c;
+            border-left: 4px solid #c62828;
+        }
+        button {
+            padding: 8px 16px;
+            background: #1a2a4a;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #2c4373;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>E-Commerce: Digital Markets, Digital Goods (MIS Lecture 6)</h1>
+    <p>50 Important Multiple Choice Questions | Select an option to see instant feedback (✓ / ✗)</p>
+    <a href="index2.html"><button style="background-color: #b71c1c;">Another 50 MCQ</button></a>
+</header>
+
+<div class="score-bar">
+    <div>
+        <strong>Answered:</strong> <span id="answered-count">0</span> / 50 &nbsp;|&nbsp;
+        <strong>Correct (✓):</strong> <span id="correct-count" style="color: green;">0</span> &nbsp;|&nbsp;
+        <strong>Wrong (✗):</strong> <span id="wrong-count" style="color: red;">0</span>
+    </div>
+    <button onclick="resetQuiz()">Reset Quiz</button>
+</div>
+
+<div id="quiz-container"></div>
+
+<script>
+const questions = [
+    // Topic 1: Basics & Evolution of E-Commerce (Slides 2-4)
+    {
+        q: "What is the foundational definition of E-Commerce?",
+        options: [
+            "Only buying physical goods using cash on delivery",
+            "Use of the Internet and Web to exchange value and conduct commercial transactions",
+            "Manual record-keeping of retail store inventories",
+            "Exchanging goods strictly within local physical boundaries"
+        ],
+        answer: 1,
+        explanation: "E-commerce involves leveraging the Internet and Web to exchange value and conduct digitally enabled commercial transactions."
+    },
+    {
+        q: "In which year did E-Commerce begin its commercial journey?",
+        options: ["1990", "1995", "2000", "2005"],
+        answer: 1,
+        explanation: "E-commerce began its commercial journey in 1995."
+    },
+    {
+        q: "What was the approximate annual growth rate of e-commerce prior to the COVID-19 pandemic?",
+        options: ["5%", "10%", "16%", "35%"],
+        answer: 2,
+        explanation: "Prior to COVID-19, e-commerce maintained a steady annual growth rate of approximately 16%."
+    },
+    {
+        q: "How did the COVID-19 pandemic affect global e-commerce adoption?",
+        options: [
+            "It slowed down online transactions significantly",
+            "It caused global adoption rates to explode exponentially",
+            "It had no measurable impact on consumer behavior",
+            "It permanently eliminated all B2B transactions"
+        ],
+        answer: 1,
+        explanation: "Following COVID-19, global adoption rates went up exponentially, altering conventional consumer behavior."
+    },
+    {
+        q: "Which of the following is an example of 'E-Commerce Hybrid Fulfillment'?",
+        options: [
+            "Streaming a movie directly on Netflix",
+            "Downloading a digital PDF book instantly",
+            "Ordering a physical book online and paying upon delivery",
+            "Buying groceries in person with physical cash"
+        ],
+        answer: 2,
+        explanation: "Hybrid fulfillment involves ordering a physical item online and completing payment either immediately online or upon physical delivery."
+    },
+    {
+        q: "How does e-commerce bypass traditional physical storefront constraints?",
+        options: [
+            "By restricting sales to fixed 9-to-5 operating hours",
+            "By providing instant, unified 24/7 digital transactions from anywhere",
+            "By relying solely on manually recorded ledger processes",
+            "By limiting target groups to a single neighborhood"
+        ],
+        answer: 1,
+        explanation: "E-commerce provides 24/7 digital convenience and runs on real-time operational datasets rather than manual processes."
+    },
+
+    // Topic 2: Eight Unique Features of E-Commerce Technology (Slides 5-8)
+    {
+        q: "Which unique feature of e-commerce means Internet and Web technologies are available everywhere at any time?",
+        options: ["Richness", "Ubiquity", "Information Density", "Universal Standards"],
+        answer: 1,
+        explanation: "Ubiquity means Internet/Web technology is available everywhere (home, work, mobile) at any time, creating a global 'Marketspace'."
+    },
+    {
+        q: "What is the primary marketplace effect of 'Ubiquity'?",
+        options: [
+            "Increases shopping costs for consumers",
+            "Restricts commerce to local geographic boundaries",
+            "Removes temporal and geographic constraints to form a Marketspace and lowers shopping costs",
+            "Eliminates the need for mobile devices"
+        ],
+        answer: 2,
+        explanation: "Ubiquity removes commerce from fixed temporal and geographic constraints, driving convenience and lowering shopping costs."
+    },
+    {
+        q: "Which feature allows e-commerce technology to reach seamlessly across cultural and national boundaries?",
+        options: ["Interactivity", "Global Reach", "Personalization", "Social Technology"],
+        answer: 1,
+        explanation: "Global Reach enables commerce across cultural and national boundaries, expanding the marketspace to billions of consumers."
+    },
+    {
+        q: "Why do 'Universal Standards' in e-commerce lower market entry costs for merchants and search costs for consumers?",
+        options: [
+            "Every country uses a different proprietary internet protocol",
+            "There is only one set of open-access international Internet technology standards",
+            "Merchants must build custom hardware for each browser",
+            "Government agencies set fixed prices for all online goods"
+        ],
+        answer: 1,
+        explanation: "Because there is one set of open-access Internet standards, disparate computer systems communicate easily, lowering entry and search costs."
+    },
+    {
+        q: "What does 'Richness' refer to in e-commerce technology?",
+        options: [
+            "The high financial profit margin of luxury brands",
+            "Simultaneous transmission of high-definition video, audio, text, and rich descriptive messages",
+            "The total number of users registered on a website",
+            "The cost of shipping physical goods internationally"
+        ],
+        answer: 1,
+        explanation: "Richness refers to the complexity and content of a message, supporting video, audio, and text simultaneously."
+    },
+    {
+        q: "Which unique feature engages consumers in an active dialogue and transforms the consumer into a co-participant?",
+        options: ["Ubiquity", "Interactivity", "Universal Standards", "Global Reach"],
+        answer: 1,
+        explanation: "Interactivity works through direct interaction with the user, dynamically adjusting their experience and making them a co-participant."
+    },
+    {
+        q: "What is 'Information Density' in e-commerce?",
+        options: [
+            "The physical weight of computer servers",
+            "An exponential increase in the total amount and analytical quality of information available to all market participants",
+            "Limiting product details so customers buy faster",
+            "Hiding cost structures from all online buyers"
+        ],
+        answer: 1,
+        explanation: "Information density increases the total amount and quality of information available, boosting price and cost transparency."
+    },
+    {
+        q: "How does 'Information Density' empower merchants in the digital marketplace?",
+        options: [
+            "It prevents consumers from comparing prices",
+            "It empowers merchants to perform highly targeted and profitable price discrimination",
+            "It increases menu costs significantly",
+            "It forces all merchants to charge identical prices"
+        ],
+        answer: 1,
+        explanation: "Information density increases price/cost transparency while also enabling merchants to segment markets and perform profitable price discrimination."
+    },
+    {
+        q: "Which unique feature allows merchants to dynamically modify marketing messages and products to suit individual preferences?",
+        options: ["Personalization / Customization", "Universal Standards", "Ubiquity", "Disintermediation"],
+        answer: 0,
+        explanation: "Personalization/Customization enables targeted messages and tailored products/services for specific individuals or groups."
+    },
+    {
+        q: "Which feature promotes decentralized, user-generated content creation and large-scale social networking?",
+        options: ["Social Technology", "Information Density", "Universal Standards", "Transaction Brokering"],
+        answer: 0,
+        explanation: "Social Technology supports user-generated content, multi-directional distribution, and organic peer networks."
+    },
+
+    // Topic 3: Personalization Case Studies (Slides 9-11)
+    {
+        q: "Which of the following is NOT listed as a core driver of e-commerce personalization?",
+        options: [
+            "Customer purchase histories",
+            "Behavioral click paths",
+            "Geographic location telemetry",
+            "Offline cash register receipts from unrelated stores"
+        ],
+        answer: 3,
+        explanation: "Core personalization drivers include purchase histories, click paths, geographic telemetry, language preferences, and demographic inputs."
+    },
+    {
+        q: "How does Amazon primarily implement e-commerce personalization?",
+        options: [
+            "By showing the exact same static homepage to every visitor",
+            "By using behavioral data engines to generate dynamic recommendations and 'Chosen For You' sections",
+            "By disabling click tracking on product pages",
+            "By only recommending items based on postal zip codes"
+        ],
+        answer: 1,
+        explanation: "Amazon leverages behavioral data engines to generate dynamic recommendations based on instant clicks and past purchases."
+    },
+    {
+        q: "How does Sephora utilize purchase history personalization?",
+        options: [
+            "By auctioning used cosmetics between consumers",
+            "By recommending replenishment cycles and matching cosmetic profiles with buying habits",
+            "By offering only a single universal skincare kit",
+            "By charging subscription fees to view product pages"
+        ],
+        answer: 1,
+        explanation: "Sephora uses historical purchasing logs to recommend replenishment cycles and match cosmetic profiles to customer habits."
+    },
+    {
+        q: "Which real-time personalization features does Etsy use on its storefront?",
+        options: [
+            "Static PDF catalogs updated once a year",
+            "'Recent Activity' shortcuts and the 'Because You Viewed' framework based on live session browsing",
+            "Mandatory telephone consultations before browsing",
+            "Random product shuffling with no session tracking"
+        ],
+        answer: 1,
+        explanation: "Etsy monitors live browsing data within seconds to display 'Recent Activity' shortcuts and 'Because You Viewed' recommendations."
+    },
+
+    // Topic 4: Digital Markets vs Traditional Markets & Digital Goods (Slides 12-13)
+    {
+        q: "What is 'Information Asymmetry' in traditional markets?",
+        options: [
+            "When buyers and sellers have completely equal product knowledge",
+            "When one party in a transaction has more or better information than the other",
+            "When digital goods cost zero to produce initially",
+            "When merchants change prices every second"
+        ],
+        answer: 1,
+        explanation: "Information asymmetry occurs when one party has more information than the other; digital markets reduce this asymmetry."
+    },
+    {
+        q: "Which of the following does a Digital Market REDUCE compared to a traditional market?",
+        options: [
+            "Price transparency",
+            "Menu costs, search costs, and transaction costs",
+            "Dynamic pricing capabilities",
+            "Disintermediation"
+        ],
+        answer: 1,
+        explanation: "Digital markets reduce information asymmetry, search costs, transaction costs, and menu costs."
+    },
+    {
+        q: "What are 'Menu Costs' in commerce?",
+        options: [
+            "The cost of printing restaurant food menus only",
+            "A merchant's operational cost of changing listed prices",
+            "The shipping fee paid by a customer",
+            "The commission charged by an affiliate marketer"
+        ],
+        answer: 1,
+        explanation: "Menu costs are the costs merchants incur to change prices; digital markets reduce menu costs to practically zero."
+    },
+    {
+        q: "What is 'Disintermediation'?",
+        options: [
+            "Adding more wholesale middlemen to a supply chain",
+            "Bypassing distributor/intermediary channels to sell products directly to final end-users",
+            "Holding buyer funds in an escrow account",
+            "Increasing transaction fees for online purchases"
+        ],
+        answer: 1,
+        explanation: "Disintermediation is the removal of organizations or business process layers responsible for intermediary steps in a value chain."
+    },
+    {
+        q: "What is 'Dynamic Pricing'?",
+        options: [
+            "Keeping product prices fixed for five years",
+            "Changing prices in real time in response to supply, demand, and inventory conditions",
+            "Selling identical goods at the exact same price globally",
+            "Offering all products for free under a freemium model"
+        ],
+        answer: 1,
+        explanation: "Dynamic pricing adjusts prices dynamically based on real-time supply, demand, and inventory conditions."
+    },
+    {
+        q: "What is the marginal cost of producing and delivering an additional unit of a pure 'Digital Good' over the Internet?",
+        options: [
+            "Equal to the initial production cost",
+            "Extremely close to zero",
+            "Higher than shipping a physical book",
+            "Fixed at $10 per unit"
+        ],
+        answer: 1,
+        explanation: "While initial production costs for digital goods (music, software, e-books) are high, the marginal cost of delivering subsequent units is nearly zero."
+    },
+    {
+        q: "Which of the following is an example of a pure Digital Good?",
+        options: [
+            "A cotton t-shirt ordered on Amazon",
+            "A downloadable software suite or streaming music track",
+            "A hardcover textbook shipped via courier",
+            "Organic groceries ordered through an app"
+        ],
+        answer: 1,
+        explanation: "Digital goods (music tracks, videos, software, digital books) can be sold, distributed, and consumed entirely over a digital network."
+    },
+
+    // Topic 5: Major Types of E-Commerce (Slides 14-15)
+    {
+        q: "In which e-commerce category are BOTH transaction parties corporate entities or business firms?",
+        options: ["B2C", "C2C", "B2B", "M-Commerce"],
+        answer: 2,
+        explanation: "Business-to-Business (B2B) involves commercial transactions between business firms, such as Alibaba."
+    },
+    {
+        q: "Which platform is cited in the lecture as a premier global B2B wholesale platform?",
+        options: ["eBay", "Alibaba", "Netflix", "Spotify"],
+        answer: 1,
+        explanation: "Alibaba is highlighted as a premier global B2B wholesale platform."
+    },
+    {
+        q: "Which is the most publicly visible e-commerce model where firms sell directly to individual end-users?",
+        options: ["B2B", "B2C", "C2C", "EDI"],
+        answer: 1,
+        explanation: "Business-to-Consumer (B2C) involves commercial firms selling products or services directly to individual consumers (e.g., Amazon, Netflix)."
+    },
+    {
+        q: "How do third-party C2C platforms like eBay establish trust between anonymous individual buyers and sellers?",
+        options: [
+            "By requiring face-to-face meetings for every sale",
+            "Through peer-to-peer rating systems and secure payment intermediaries",
+            "By eliminating all buyer feedback mechanisms",
+            "By allowing only registered corporations to sell"
+        ],
+        answer: 1,
+        explanation: "C2C platforms mitigate anonymity using peer-to-peer rating systems and payment intermediaries (like PayPal escrow)."
+    },
+    {
+        q: "In a C2C PayPal Escrow flow, when are funds released to the private seller?",
+        options: [
+            "Immediately before the item is shipped",
+            "Only once the buyer accepts physical delivery of the goods",
+            "Thirty days prior to listing the item",
+            "Automatically without delivery verification"
+        ],
+        answer: 1,
+        explanation: "Payment intermediaries hold consumer funds securely and release them to the seller once delivery is validated."
+    },
+
+    // Topic 6: E-Commerce Business Models (Slides 16-17)
+    {
+        q: "Which e-commerce business model acts as a 'Digital Supersite' providing a unified entry point for web searches and consolidated services (e.g., Yahoo, MSN)?",
+        options: ["Transaction Broker", "Portal Model", "Market Creator", "Content Provider"],
+        answer: 1,
+        explanation: "The Portal model (e.g., Yahoo, MSN, AOL) offers a comprehensive entry point for web search, news, and consolidated services."
+    },
+    {
+        q: "Spotify, Wall Street Journal (WSJ), and Getty Images belong to which e-commerce business model?",
+        options: ["Content Provider", "Market Creator", "Transaction Broker", "Service Provider"],
+        answer: 0,
+        explanation: "Content Providers distribute high-value digital intellectual property and media (news, music, photos, video) over the web."
+    },
+    {
+        q: "Google Drive and Dropbox are examples of which e-commerce business model?",
+        options: ["Information Broker", "Service Provider", "Portal Model", "Transaction Broker"],
+        answer: 1,
+        explanation: "Service Providers offer interactive Web 2.0 applications, SaaS interfaces, online storage, and utility apps."
+    },
+    {
+        q: "Which business model aggregates granular product, pricing, and availability data to help buyers make decisions (e.g., Kayak, Trivago)?",
+        options: ["Information Broker", "Market Creator", "Content Provider", "Portal"],
+        answer: 0,
+        explanation: "Information Brokers (like Kayak, Edmunds, Trivago) aggregate product and pricing information to assist buyer decisions."
+    },
+    {
+        q: "Expedia, E*Trade, and PayPal represent which business model that processes transactions directly for a fee?",
+        options: ["Content Provider", "Transaction Broker", "Portal", "Service Provider"],
+        answer: 1,
+        explanation: "Transaction Brokers save users time and money by processing online transactions directly while earning operational fees."
+    },
+    {
+        q: "Which business model builds a virtual environment where buyers and sellers meet, negotiate, and execute exchanges (e.g., eBay, Etsy)?",
+        options: ["Market Creator", "Content Provider", "Portal", "Information Broker"],
+        answer: 0,
+        explanation: "Market Creators (eBay, Etsy, Amazon Seller) provide a digital platform/ecosystem connecting buyers and sellers."
+    },
+
+    // Topic 7: E-Commerce Revenue Models (Slides 18-19)
+    {
+        q: "Which revenue model offers basic services for free while charging fees for advanced premium features (e.g., Dropbox, LinkedIn)?",
+        options: ["Affiliate Model", "Freemium Model", "Licensing Model", "Crowdfunding"],
+        answer: 1,
+        explanation: "The Freemium model gives away basic functionality for free and charges for upgraded premium features."
+    },
+    {
+        q: "How does the 'Affiliate Revenue Model' generate income (e.g., Amazon Associates)?",
+        options: [
+            "By charging monthly subscription fees to watch movies",
+            "By earning referral commission fees for directing customer purchase leads to third-party stores",
+            "By selling user behavioral data to ad networks",
+            "By licensing enterprise software patents"
+        ],
+        answer: 1,
+        explanation: "In the Affiliate model, websites earn referral commissions by steering customers to a merchant's site."
+    },
+    {
+        q: "Which revenue model involves collecting, aggregating, and selling granular user behavioral insights to marketing platforms (e.g., Instagram, Facebook)?",
+        options: ["Sales Model", "Data Model", "Licensing Model", "Crowdfunding"],
+        answer: 1,
+        explanation: "The Data Model generates revenue by aggregating and monetizing granular user behavioral insights for targeted marketing."
+    },
+    {
+        q: "Kickstarter and Indiegogo use which e-commerce revenue model?",
+        options: ["Licensing", "Crowdfunding", "Subscription", "Affiliate"],
+        answer: 1,
+        explanation: "Crowdfunding platforms charge fees to aggregate crowd investment capital for startup ventures and creative projects."
+    },
+    {
+        q: "Microsoft Enterprise granting software and copyright usage rights to organizations for a fee is an example of:",
+        options: ["Licensing Revenue Model", "Affiliate Revenue Model", "Crowdfunding", "C2C Escrow"],
+        answer: 0,
+        explanation: "Licensing involves granting software, copyright, patent, or trademark rights to other businesses in exchange for fees."
+    },
+
+    // Topic 8: M-Commerce & Electronic Payment Systems (Slides 20-22)
+    {
+        q: "What is Mobile Commerce (M-Commerce)?",
+        options: [
+            "Delivering goods using mobile trucks only",
+            "Executing web commercial transactions through wireless handheld devices like smartphones and tablets",
+            "Using desktop computers connected via wired Ethernet",
+            "Paying utility bills at a physical bank branch"
+        ],
+        answer: 1,
+        explanation: "M-Commerce executes digital transactions through wireless handheld endpoints such as smartphones and tablets."
+    },
+    {
+        q: "How does a 'Digital Wallet' streamline online checkout?",
+        options: [
+            "It prints physical paper checks automatically",
+            "It stores credit card and owner ID info and enters name, card number, and shipping details automatically",
+            "It accumulates micropayments under $10 onto a monthly phone bill",
+            "It converts physical cash into gold coins"
+        ],
+        answer: 1,
+        explanation: "A digital wallet securely stores payment and identification info and auto-fills checkout details to complete a purchase."
+    },
+    {
+        q: "Which electronic payment system is specifically designed for micropayments ($10 or less) paid periodically on a credit card or phone bill?",
+        options: [
+            "Digital Checking",
+            "Accumulated Balance Systems",
+            "EBPP Systems",
+            "Escrow Accounts"
+        ],
+        answer: 1,
+        explanation: "Accumulated Balance Systems aggregate small micropayments ($10 or less) to minimize processing overhead and bill periodically."
+    },
+    {
+        q: "What does 'EBPP' stand for in electronic payment systems?",
+        options: [
+            "Electronic Banking Private Protocol",
+            "Electronic Billing Presentment and Payment",
+            "Encrypted Business Purchase Platform",
+            "External Buyer Protection Policy"
+        ],
+        answer: 1,
+        explanation: "EBPP stands for Electronic Billing Presentment and Payment systems, used for paying recurring monthly bills online."
+    },
+
+    // Topic 9: Marketing Transformation & E-Commerce Presence Timeline (Slides 23-24)
+    {
+        q: "How has e-commerce transformed modern marketing compared to the pre-e-commerce era?",
+        options: [
+            "Marketers now rely purely on broad demographic guesswork",
+            "Platforms capture granular behavioral data (clicks, cart abandonment) enabling micro-targeted campaigns and 24/7 engagement",
+            "SEO and content marketing are no longer effective",
+            "Social media prevents direct product purchases"
+        ],
+        answer: 1,
+        explanation: "E-commerce acts as a behavioral data goldmine, enabling micro-targeted ads, content-driven SEO, social commerce, and 24/7 chatbots."
+    },
+    {
+        q: "In the E-Commerce Presence Timeline, what is the milestone target goal of 'Phase 1: Planning'?",
+        options: [
+            "Functional Website",
+            "Mission Statement",
+            "Mobile Media Plan",
+            "Functioning Social Presence"
+        ],
+        answer: 1,
+        explanation: "Phase 1 (Planning) involves envisioning the e-commerce brand presence and produces a 'Mission Statement' as its milestone."
+    },
+    {
+        q: "During which phase of the E-Commerce Presence Timeline are semantic search keywords, metatags, and SEO implemented to achieve a 'Functional Website'?",
+        options: [
+            "Phase 1: Planning",
+            "Phase 3: Web Implementation",
+            "Phase 4: Social Media Plan",
+            "Phase 6: Mobile Plan"
+        ],
+        answer: 1,
+        explanation: "Phase 3 (Web Implementation) focuses on developing keywords, metatags, and SEO to deliver a Functional Website."
+    }
+];
+
+let userAnswers = new Array(questions.length).fill(null);
+
+function renderQuiz() {
+    const container = document.getElementById("quiz-container");
+    container.innerHTML = "";
+
+    questions.forEach((item, qIndex) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `q-card-${qIndex}`;
+
+        const title = document.createElement("div");
+        title.className = "question-title";
+        title.textContent = `${qIndex + 1}. ${item.q}`;
+        card.appendChild(title);
+
+        item.options.forEach((optText, optIndex) => {
+            const label = document.createElement("label");
+            label.className = "option-label";
+            label.id = `q-${qIndex}-opt-${optIndex}`;
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = `question-${qIndex}`;
+            radio.value = optIndex;
+            radio.onchange = () => handleAnswer(qIndex, optIndex);
+
+            const span = document.createElement("span");
+            span.textContent = optText;
+
+            label.appendChild(radio);
+            label.appendChild(span);
+            card.appendChild(label);
+        });
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+        feedback.id = `feedback-${qIndex}`;
+        card.appendChild(feedback);
+
+        container.appendChild(card);
+    });
+}
+
+function handleAnswer(qIndex, selectedIndex) {
+    const question = questions[qIndex];
+    userAnswers[qIndex] = selectedIndex;
+
+    // Disable further changes for this question once answered (or update visually)
+    const radios = document.getElementsByName(`question-${qIndex}`);
+    radios.forEach(r => r.disabled = true);
+
+    // Reset styles on options
+    question.options.forEach((_, idx) => {
+        const lbl = document.getElementById(`q-${qIndex}-opt-${idx}`);
+        lbl.classList.remove("correct-opt", "wrong-opt");
+    });
+
+    const selectedLabel = document.getElementById(`q-${qIndex}-opt-${selectedIndex}`);
+    const correctLabel = document.getElementById(`q-${qIndex}-opt-${question.answer}`);
+    const feedbackEl = document.getElementById(`feedback-${qIndex}`);
+
+    if (selectedIndex === question.answer) {
+        selectedLabel.classList.add("correct-opt");
+        selectedLabel.querySelector("span").innerHTML = `${question.options[selectedIndex]} &nbsp; <strong>✓ (Correct)</strong>`;
+        feedbackEl.className = "feedback show correct";
+        feedbackEl.innerHTML = `<strong>✓ সঠিক উত্তর!</strong> ${question.explanation}`;
+    } else {
+        selectedLabel.classList.add("wrong-opt");
+        selectedLabel.querySelector("span").innerHTML = `${question.options[selectedIndex]} &nbsp; <strong>✗ (Wrong)</strong>`;
+        correctLabel.classList.add("correct-opt");
+        correctLabel.querySelector("span").innerHTML = `${question.options[question.answer]} &nbsp; <strong>✓ (Correct Answer)</strong>`;
+        feedbackEl.className = "feedback show wrong";
+        feedbackEl.innerHTML = `<strong>✗ ভুল উত্তর!</strong> সঠিক উত্তর: <em>${question.options[question.answer]}</em>। <br>${question.explanation}`;
+    }
+
+    updateScore();
+}
+
+function updateScore() {
+    let answered = 0;
+    let correct = 0;
+    let wrong = 0;
+
+    userAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+            answered++;
+            if (ans === questions[idx].answer) {
+                correct++;
+            } else {
+                wrong++;
+            }
+        }
+    });
+
+    document.getElementById("answered-count").textContent = answered;
+    document.getElementById("correct-count").textContent = correct;
+    document.getElementById("wrong-count").textContent = wrong;
+}
+
+function resetQuiz() {
+    userAnswers = new Array(questions.length).fill(null);
+    updateScore();
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderQuiz();
+</script>
+
+</body>
+</html>
